@@ -31,7 +31,8 @@ if "chat_history" not in st.session_state:
 #6- Setting dict for Available Models
 MODEL_REGISTRY={
     "OpenAI":["gpt-4.1","gpt-4o","gpt-4o-mini","gpt-3.5-turbo"],
-    "Ollama":["llama3","ollama/qwen2.5:7b","phi3","gemma"]
+    #"Ollama":["llama3","ollama/qwen2.5:7b","phi3","gemma"]
+    "Ollama":["llama3.1","ollama/qwen2.5-coder:14b","phi3","gemma"]
 }
 
 #7- Creating Sidebar

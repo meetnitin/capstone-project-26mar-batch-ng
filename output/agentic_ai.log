@@ -1,0 +1,208 @@
+2026-07-15 22:50:31,872 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:50:31,872 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:50:35,521 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:50:35,523 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:50:38,782 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:50:38,783 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:50:46,807 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:50:46,809 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:50:46,913 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:50:46,914 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:50:46,971 | DEBUG | Starting new HTTPS connection (1): api.smith.langchain.com:443
+2026-07-15 22:50:47,001 | INFO | Agentic Workflow Started...
+2026-07-15 22:50:47,210 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-9bceb77b-bc4c-497e-933b-385e44e92fe4', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'You are Classifier Agent. Expert at understanding the user intent\nYour personal goal is: Classify user query into product or general'}, {'role': 'user', 'content': "\nCurrent Task: Classify the following query into 'product' or 'general' : Query is iphone 15\n\nThis is the expected criteria for your final answer: product or general\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7}}
+2026-07-15 22:50:47,210 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:50:47,211 | DEBUG | connect_tcp.started host='localhost' port=11434 local_address=None timeout=5.0 socket_options=None
+2026-07-15 22:50:47,212 | DEBUG | connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x11c396870>
+2026-07-15 22:50:47,212 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:47,212 | DEBUG | send_request_headers.complete
+2026-07-15 22:50:47,212 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:50:47,212 | DEBUG | send_request_body.complete
+2026-07-15 22:50:47,212 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:47,403 | DEBUG | https://api.smith.langchain.com:443 "GET /info HTTP/1.1" 200 1368
+2026-07-15 22:50:47,404 | DEBUG | Tracing control thread func compress parallel called
+2026-07-15 22:50:47,456 | DEBUG | Handling batch in langsmith mode
+2026-07-15 22:50:47,706 | DEBUG | https://api.smith.langchain.com:443 "POST /runs/multipart HTTP/1.1" 401 25
+2026-07-15 22:50:47,708 | WARNING | Failed to multipart ingest runs: langsmith.utils.LangSmithAuthError: Authentication failed for https://api.smith.langchain.com/runs/multipart. HTTPError('401 Client Error: Unauthorized for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Unauthorized"}\n')trace=019f671d-ff2f-78c2-b6f4-68e4b61af7b0,id=019f671d-ff2f-78c2-b6f4-68e4b61af7b0
+2026-07-15 22:50:51,004 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:50:51 GMT'), (b'Content-Length', b'298')])
+2026-07-15 22:50:51,005 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:50:51,006 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:50:51,006 | DEBUG | receive_response_body.complete
+2026-07-15 22:50:51,006 | DEBUG | response_closed.started
+2026-07-15 22:50:51,006 | DEBUG | response_closed.complete
+2026-07-15 22:50:51,006 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:50:51 GMT', 'content-length': '298'})
+2026-07-15 22:50:51,006 | DEBUG | request_id: None
+2026-07-15 22:50:51,014 | INFO | OpenAI API usage: {'prompt_tokens': 97, 'completion_tokens': 2, 'total_tokens': 99}
+2026-07-15 22:50:51,034 | DEBUG | OpenAI: Converting tool 'product_db_tool' (desc: Get Product details from the product database...)
+2026-07-15 22:50:51,034 | DEBUG | OpenAI: Tool parameters: {'properties': {'product_name': {'title': 'Product Name', 'type': 'string'}}, 'required': ['product_name'], 'type': 'object', 'additionalProperties': False}
+2026-07-15 22:50:51,034 | INFO | OpenAI: Successfully validated tool 'product_db_tool'
+2026-07-15 22:50:51,036 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-0fb4648b-d1b1-4c0f-bfa0-41f9084ecb12', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'You are Database Agent. Fetch product information where query is product related\nYour personal goal is: \n        You must call product_db_tool.\n        Never answer from your trained knowledge\n        If the tool returns \'Product not found\' then \n        you final answer must be : "Product Details are not available in the database"\n        \n        Provide the result strictly from DB only'}, {'role': 'user', 'content': "\nCurrent Task: \n        Fetch product info for: iphone 15\n        If info is not present in the DB then respond - 'Product detail not find in the DB'\n        Do not provide the general info based on your trained knowledge\n        Provide the result strictly from DB only\n        \n\nThis is the expected criteria for your final answer: product details from the product DB\nyou MUST return the actual complete content as the final answer, not a summary.\n\nThis is the context you're working with:\nproduct"}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7, 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'product_db_tool', 'description': 'Get Product details from the product database', 'strict': True, 'parameters': {'properties': {'product_name': {'type': 'string'}}, 'required': ['product_name'], 'type': 'object', 'additionalProperties': False}}}]}}
+2026-07-15 22:50:51,039 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:50:51,039 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:51,040 | DEBUG | send_request_headers.complete
+2026-07-15 22:50:51,040 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:50:51,040 | DEBUG | send_request_body.complete
+2026-07-15 22:50:51,040 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:51,804 | DEBUG | Starting new HTTPS connection (1): telemetry.crewai.com:4319
+2026-07-15 22:50:52,315 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:50:52 GMT'), (b'Content-Length', b'375')])
+2026-07-15 22:50:52,315 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:50:52,316 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:50:52,316 | DEBUG | receive_response_body.complete
+2026-07-15 22:50:52,316 | DEBUG | response_closed.started
+2026-07-15 22:50:52,316 | DEBUG | response_closed.complete
+2026-07-15 22:50:52,316 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:50:52 GMT', 'content-length': '375'})
+2026-07-15 22:50:52,316 | DEBUG | request_id: None
+2026-07-15 22:50:52,317 | INFO | OpenAI API usage: {'prompt_tokens': 319, 'completion_tokens': 22, 'total_tokens': 341}
+2026-07-15 22:50:52,332 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-e2e46958-f95b-4e79-9b3b-e7b26e5699aa', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are Research Agent. Expert researcher\nYour personal goal is: Research and Explain general Topics clearly. Strictly donot research for 'product' queries"}, {'role': 'user', 'content': "\nCurrent Task: Explain this topic: iphone 15\n\nThis is the expected criteria for your final answer: explanation\nyou MUST return the actual complete content as the final answer, not a summary.\n\nThis is the context you're working with:\nproduct\n\nProvide your complete response:"}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7}}
+2026-07-15 22:50:52,332 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:50:52,332 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:52,332 | DEBUG | send_request_headers.complete
+2026-07-15 22:50:52,332 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:50:52,332 | DEBUG | send_request_body.complete
+2026-07-15 22:50:52,332 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:52,702 | DEBUG | https://telemetry.crewai.com:4319 "POST /v1/traces HTTP/1.1" 200 2
+2026-07-15 22:50:53,016 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:50:53 GMT'), (b'Content-Length', b'341')])
+2026-07-15 22:50:53,016 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:50:53,016 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:50:53,016 | DEBUG | receive_response_body.complete
+2026-07-15 22:50:53,016 | DEBUG | response_closed.started
+2026-07-15 22:50:53,016 | DEBUG | response_closed.complete
+2026-07-15 22:50:53,016 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:50:53 GMT', 'content-length': '341'})
+2026-07-15 22:50:53,016 | DEBUG | request_id: None
+2026-07-15 22:50:53,016 | INFO | OpenAI API usage: {'prompt_tokens': 99, 'completion_tokens': 14, 'total_tokens': 113}
+2026-07-15 22:50:53,025 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-90702356-dad0-4ad9-b325-33c6210a50df', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'You are Writer Agent. FOrmat the responses into clean numbered list\nYour personal goal is: Convert information into structured answer. Keep the answer within 50 words'}, {'role': 'user', 'content': '\nCurrent Task: Format the previous outputs into bullet points\n\nThis is the expected criteria for your final answer: Final Structured answer\nyou MUST return the actual complete content as the final answer, not a summary.\n\nThis is the context you\'re working with:\nproduct\n\n----------\n\n{"name": "product_db_tool", "arguments": {"product_name": "iphone 15"}}\n\n----------\n\nI\'m sorry, but I can\'t assist with that request.\n\nProvide your complete response:'}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7}}
+2026-07-15 22:50:53,025 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:50:53,026 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:53,026 | DEBUG | send_request_headers.complete
+2026-07-15 22:50:53,026 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:50:53,026 | DEBUG | send_request_body.complete
+2026-07-15 22:50:53,026 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:50:54,075 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:50:54 GMT'), (b'Content-Length', b'371')])
+2026-07-15 22:50:54,076 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:50:54,076 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:50:54,076 | DEBUG | receive_response_body.complete
+2026-07-15 22:50:54,076 | DEBUG | response_closed.started
+2026-07-15 22:50:54,076 | DEBUG | response_closed.complete
+2026-07-15 22:50:54,076 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:50:54 GMT', 'content-length': '371'})
+2026-07-15 22:50:54,076 | DEBUG | request_id: None
+2026-07-15 22:50:54,077 | INFO | OpenAI API usage: {'prompt_tokens': 142, 'completion_tokens': 21, 'total_tokens': 163}
+2026-07-15 22:50:54,142 | DEBUG | close.started
+2026-07-15 22:50:54,143 | DEBUG | close.complete
+2026-07-15 22:50:54,688 | DEBUG | Sending compressed multipart request with context: trace=019f671d-ff2f-78c2-b6f4-68e4b61af7b0,id=019f671d-ff2f-78c2-b6f4-68e4b61af7b0
+2026-07-15 22:50:54,931 | DEBUG | https://api.smith.langchain.com:443 "POST /runs/multipart HTTP/1.1" 401 25
+2026-07-15 22:50:54,932 | WARNING | Failed to send compressed multipart ingest: langsmith.utils.LangSmithAuthError: Authentication failed for https://api.smith.langchain.com/runs/multipart. HTTPError('401 Client Error: Unauthorized for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Unauthorized"}\n')trace=019f671d-ff2f-78c2-b6f4-68e4b61af7b0,id=019f671d-ff2f-78c2-b6f4-68e4b61af7b0
+2026-07-15 22:50:58,065 | DEBUG | https://telemetry.crewai.com:4319 "POST /v1/traces HTTP/1.1" 200 2
+2026-07-15 22:51:13,660 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:51:13,662 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:51:13,746 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:51:13,747 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:51:13,749 | INFO | Agentic Workflow Started...
+2026-07-15 22:51:13,784 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-d20b3cf5-8b45-4beb-988c-085936dd5ee3', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'You are Classifier Agent. Expert at understanding the user intent\nYour personal goal is: Classify user query into product or general'}, {'role': 'user', 'content': "\nCurrent Task: Classify the following query into 'product' or 'general' : Query is what is AI system\n\nThis is the expected criteria for your final answer: product or general\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7}}
+2026-07-15 22:51:13,784 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:51:13,784 | DEBUG | connect_tcp.started host='localhost' port=11434 local_address=None timeout=5.0 socket_options=None
+2026-07-15 22:51:13,785 | DEBUG | connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x11c5c0350>
+2026-07-15 22:51:13,786 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:13,786 | DEBUG | send_request_headers.complete
+2026-07-15 22:51:13,786 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:51:13,786 | DEBUG | send_request_body.complete
+2026-07-15 22:51:13,786 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:14,090 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:51:14 GMT'), (b'Content-Length', b'298')])
+2026-07-15 22:51:14,090 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:51:14,091 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:51:14,091 | DEBUG | receive_response_body.complete
+2026-07-15 22:51:14,091 | DEBUG | response_closed.started
+2026-07-15 22:51:14,091 | DEBUG | response_closed.complete
+2026-07-15 22:51:14,091 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:51:14 GMT', 'content-length': '298'})
+2026-07-15 22:51:14,091 | DEBUG | request_id: None
+2026-07-15 22:51:14,091 | INFO | OpenAI API usage: {'prompt_tokens': 97, 'completion_tokens': 2, 'total_tokens': 99}
+2026-07-15 22:51:14,109 | DEBUG | OpenAI: Converting tool 'product_db_tool' (desc: Get Product details from the product database...)
+2026-07-15 22:51:14,109 | DEBUG | OpenAI: Tool parameters: {'properties': {'product_name': {'title': 'Product Name', 'type': 'string'}}, 'required': ['product_name'], 'type': 'object', 'additionalProperties': False}
+2026-07-15 22:51:14,109 | INFO | OpenAI: Successfully validated tool 'product_db_tool'
+2026-07-15 22:51:14,110 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-f77e2f1e-7955-43de-9be6-4498994d9a1d', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'You are Database Agent. Fetch product information where query is product related\nYour personal goal is: \n        You must call product_db_tool.\n        Never answer from your trained knowledge\n        If the tool returns \'Product not found\' then \n        you final answer must be : "Product Details are not available in the database"\n        \n        Provide the result strictly from DB only'}, {'role': 'user', 'content': "\nCurrent Task: \n        Fetch product info for: what is AI system\n        If info is not present in the DB then respond - 'Product detail not find in the DB'\n        Do not provide the general info based on your trained knowledge\n        Provide the result strictly from DB only\n        \n\nThis is the expected criteria for your final answer: product details from the product DB\nyou MUST return the actual complete content as the final answer, not a summary.\n\nThis is the context you're working with:\ngeneral"}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7, 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'product_db_tool', 'description': 'Get Product details from the product database', 'strict': True, 'parameters': {'properties': {'product_name': {'type': 'string'}}, 'required': ['product_name'], 'type': 'object', 'additionalProperties': False}}}]}}
+2026-07-15 22:51:14,110 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:51:14,110 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:14,110 | DEBUG | send_request_headers.complete
+2026-07-15 22:51:14,110 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:51:14,110 | DEBUG | send_request_body.complete
+2026-07-15 22:51:14,110 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:14,278 | DEBUG | Sending compressed multipart request with context: trace=019f671e-67d4-7fb0-883d-0544326c2c87,id=019f671e-67d4-7fb0-883d-0544326c2c87
+2026-07-15 22:51:14,518 | DEBUG | https://api.smith.langchain.com:443 "POST /runs/multipart HTTP/1.1" 401 25
+2026-07-15 22:51:14,519 | WARNING | Failed to send compressed multipart ingest: langsmith.utils.LangSmithAuthError: Authentication failed for https://api.smith.langchain.com/runs/multipart. HTTPError('401 Client Error: Unauthorized for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Unauthorized"}\n')trace=019f671e-67d4-7fb0-883d-0544326c2c87,id=019f671e-67d4-7fb0-883d-0544326c2c87
+2026-07-15 22:51:15,280 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:51:15 GMT'), (b'Content-Length', b'394')])
+2026-07-15 22:51:15,280 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:51:15,280 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:51:15,280 | DEBUG | receive_response_body.complete
+2026-07-15 22:51:15,280 | DEBUG | response_closed.started
+2026-07-15 22:51:15,280 | DEBUG | response_closed.complete
+2026-07-15 22:51:15,280 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:51:15 GMT', 'content-length': '394'})
+2026-07-15 22:51:15,281 | DEBUG | request_id: None
+2026-07-15 22:51:15,281 | INFO | OpenAI API usage: {'prompt_tokens': 319, 'completion_tokens': 28, 'total_tokens': 347}
+2026-07-15 22:51:15,296 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-cb038f20-0f37-4653-b3d3-b0c6bc002258', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are Research Agent. Expert researcher\nYour personal goal is: Research and Explain general Topics clearly. Strictly donot research for 'product' queries"}, {'role': 'user', 'content': "\nCurrent Task: Explain this topic: what is AI system\n\nThis is the expected criteria for your final answer: explanation\nyou MUST return the actual complete content as the final answer, not a summary.\n\nThis is the context you're working with:\ngeneral\n\nProvide your complete response:"}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7}}
+2026-07-15 22:51:15,296 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:51:15,297 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:15,297 | DEBUG | send_request_headers.complete
+2026-07-15 22:51:15,297 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:51:15,297 | DEBUG | send_request_body.complete
+2026-07-15 22:51:15,297 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:18,442 | DEBUG | https://telemetry.crewai.com:4319 "POST /v1/traces HTTP/1.1" 200 2
+2026-07-15 22:51:32,583 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:51:32 GMT'), (b'Transfer-Encoding', b'chunked')])
+2026-07-15 22:51:32,584 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:51:32,584 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:51:32,584 | DEBUG | receive_response_body.complete
+2026-07-15 22:51:32,584 | DEBUG | response_closed.started
+2026-07-15 22:51:32,584 | DEBUG | response_closed.complete
+2026-07-15 22:51:32,584 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:51:32 GMT', 'transfer-encoding': 'chunked'})
+2026-07-15 22:51:32,584 | DEBUG | request_id: None
+2026-07-15 22:51:32,585 | INFO | OpenAI API usage: {'prompt_tokens': 99, 'completion_tokens': 511, 'total_tokens': 610}
+2026-07-15 22:51:32,601 | DEBUG | Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-fd6a312b-4165-42e4-97ec-94bcd887b9b0', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'You are Writer Agent. FOrmat the responses into clean numbered list\nYour personal goal is: Convert information into structured answer. Keep the answer within 50 words'}, {'role': 'user', 'content': '\nCurrent Task: Format the previous outputs into bullet points\n\nThis is the expected criteria for your final answer: Final Structured answer\nyou MUST return the actual complete content as the final answer, not a summary.\n\nThis is the context you\'re working with:\ngeneral\n\n----------\n\n{\n  "name": "product_db_tool",\n  "arguments": {\n    "product_name": "AI system"\n  }\n}\n\n----------\n\nAn artificial intelligence (AI) system refers to a computer program or machine that is designed to perform tasks that typically require human intelligence, such as visual perception, speech recognition, decision-making, and language translation. AI systems are built using algorithms and statistical models that enable them to learn from data, improve over time, and make decisions or predictions based on that learning.\n\nAI can be categorized into several types:\n\n1. **Reactive Machines**: These are the simplest form of AI systems. They respond to specific stimuli in their environment but do not have the ability to use past experiences to inform future actions. For example, a chess-playing program that responds to your moves without considering previous games.\n\n2. **Limited Memory**: This type of AI can use past data to influence current decisions. An example is self-driving cars that use information from previous driving conditions to make decisions about speed and direction.\n\n3. **Theory of Mind**: These systems attempt to understand the intentions and beliefs of humans, which allows them to predict human behavior better. This level of AI is not yet fully developed, but it\'s a goal in fields like social robotics.\n\n4. **Self-Awareness**: The highest level of AI involves machines that are conscious and self-aware, similar to humans. While this concept is still purely theoretical, it represents the ultimate goal of many AI researchers.\n\nAI systems can also be categorized based on their approach:\n\n- **Supervised Learning**: In this method, the AI system is trained on a labeled dataset, where inputs are paired with correct outputs. The system learns by adjusting its algorithms to minimize errors in prediction.\n\n- **Unsupervised Learning**: Here, the AI system is given data without labels and must find patterns or structure within it. This approach is often used for clustering similar data points together.\n\n- **Reinforcement Learning**: In this method, the AI system learns by trial and error. It receives feedback in the form of rewards or punishments for actions taken, allowing it to optimize its behavior over time.\n\nAI has a wide range of applications across various industries, including healthcare (for diagnosing diseases), finance (for predicting market trends), transportation (for autonomous vehicles), and entertainment (for virtual assistants like Siri or Alexa).\n\nThe development of AI technologies raises important ethical and societal considerations, such as concerns about job displacement, privacy issues, and the potential for misuse. As AI continues to evolve, it promises to transform many aspects of human life and work, while also requiring careful regulation and oversight to ensure its benefits are maximized and risks are minimized.\n\nProvide your complete response:'}], 'model': 'qwen2.5-coder:14b', 'temperature': 0.7}}
+2026-07-15 22:51:32,601 | DEBUG | Sending HTTP Request: POST http://localhost:11434/v1/chat/completions
+2026-07-15 22:51:32,601 | DEBUG | send_request_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:32,602 | DEBUG | send_request_headers.complete
+2026-07-15 22:51:32,602 | DEBUG | send_request_body.started request=<Request [b'POST']>
+2026-07-15 22:51:32,602 | DEBUG | send_request_body.complete
+2026-07-15 22:51:32,602 | DEBUG | receive_response_headers.started request=<Request [b'POST']>
+2026-07-15 22:51:33,802 | DEBUG | https://telemetry.crewai.com:4319 "POST /v1/traces HTTP/1.1" 200 2
+2026-07-15 22:51:39,267 | DEBUG | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 15 Jul 2026 18:51:39 GMT'), (b'Content-Length', b'1187')])
+2026-07-15 22:51:39,267 | INFO | HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-15 22:51:39,267 | DEBUG | receive_response_body.started request=<Request [b'POST']>
+2026-07-15 22:51:39,267 | DEBUG | receive_response_body.complete
+2026-07-15 22:51:39,267 | DEBUG | response_closed.started
+2026-07-15 22:51:39,267 | DEBUG | response_closed.complete
+2026-07-15 22:51:39,268 | DEBUG | HTTP Response: POST http://localhost:11434/v1/chat/completions "200 OK" Headers({'content-type': 'application/json', 'date': 'Wed, 15 Jul 2026 18:51:39 GMT', 'content-length': '1187'})
+2026-07-15 22:51:39,268 | DEBUG | request_id: None
+2026-07-15 22:51:39,268 | INFO | OpenAI API usage: {'prompt_tokens': 644, 'completion_tokens': 171, 'total_tokens': 815}
+2026-07-15 22:51:39,326 | DEBUG | close.started
+2026-07-15 22:51:39,326 | DEBUG | close.complete
+2026-07-15 22:51:39,855 | DEBUG | Sending compressed multipart request with context: trace=019f671e-67d4-7fb0-883d-0544326c2c87,id=019f671e-67d4-7fb0-883d-0544326c2c87
+2026-07-15 22:51:40,151 | DEBUG | https://api.smith.langchain.com:443 "POST /runs/multipart HTTP/1.1" 401 25
+2026-07-15 22:51:40,152 | WARNING | Failed to send compressed multipart ingest: langsmith.utils.LangSmithAuthError: Authentication failed for https://api.smith.langchain.com/runs/multipart. HTTPError('401 Client Error: Unauthorized for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Unauthorized"}\n')trace=019f671e-67d4-7fb0-883d-0544326c2c87,id=019f671e-67d4-7fb0-883d-0544326c2c87
+2026-07-15 22:51:44,072 | DEBUG | https://telemetry.crewai.com:4319 "POST /v1/traces HTTP/1.1" 200 2
+2026-07-15 22:51:55,643 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:51:55,645 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:52:07,172 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:52:07,173 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:52:07,268 | INFO |  Agentic AI Application Execution Started
+2026-07-15 22:52:07,268 | INFO |  Setting Page Config for the Streamlit
+2026-07-15 22:52:07,270 | INFO | Agentic Workflow Started...
+2026-07-15 22:52:07,303 | ERROR | OpenAI API call failed: OPENAI_API_KEY is required
+2026-07-15 22:52:07,303 | ERROR | OpenAI API call failed: OPENAI_API_KEY is required
+2026-07-15 22:52:07,304 | ERROR | Error executing listener call_llm_and_parse: OPENAI_API_KEY is required
+2026-07-15 22:52:07,307 | ERROR | OpenAI API call failed: OPENAI_API_KEY is required
+2026-07-15 22:52:07,307 | ERROR | OpenAI API call failed: OPENAI_API_KEY is required
+2026-07-15 22:52:07,308 | ERROR | Error executing listener call_llm_and_parse: OPENAI_API_KEY is required
+2026-07-15 22:52:07,311 | ERROR | OpenAI API call failed: OPENAI_API_KEY is required
+2026-07-15 22:52:07,311 | ERROR | OpenAI API call failed: OPENAI_API_KEY is required
+2026-07-15 22:52:07,311 | ERROR | Error executing listener call_llm_and_parse: OPENAI_API_KEY is required
+2026-07-15 22:52:07,884 | DEBUG | Sending compressed multipart request with context: trace=019f671f-38e6-78a2-94f3-ae252fcc5b46,id=019f671f-38e6-78a2-94f3-ae252fcc5b46; trace=019f671f-38e6-78a2-94f3-ae252fcc5b46,id=019f671f-38e6-78a2-94f3-ae252fcc5b46
+2026-07-15 22:52:08,177 | DEBUG | https://api.smith.langchain.com:443 "POST /runs/multipart HTTP/1.1" 401 25
+2026-07-15 22:52:08,219 | WARNING | Failed to send compressed multipart ingest: langsmith.utils.LangSmithAuthError: Authentication failed for https://api.smith.langchain.com/runs/multipart. HTTPError('401 Client Error: Unauthorized for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Unauthorized"}\n')trace=019f671f-38e6-78a2-94f3-ae252fcc5b46,id=019f671f-38e6-78a2-94f3-ae252fcc5b46; trace=019f671f-38e6-78a2-94f3-ae252fcc5b46,id=019f671f-38e6-78a2-94f3-ae252fcc5b46
+2026-07-15 22:52:09,447 | DEBUG | https://telemetry.crewai.com:4319 "POST /v1/traces HTTP/1.1" 200 2
+2026-07-15 22:52:24,521 | DEBUG | Main thread is dead, stopping compression thread
+2026-07-15 22:52:24,521 | DEBUG | Compression thread final flush: trace_count=0
+2026-07-15 22:52:24,521 | DEBUG | Compression thread final flush: no data to send
+2026-07-15 22:52:24,521 | DEBUG | Compressed traces control thread is shutting down
+2026-07-15 22:52:24,630 | DEBUG | Main thread is dead, stopping tracing thread
+2026-07-15 22:52:24,631 | DEBUG | Tracing thread draining queue on exit: qsize=0
+2026-07-15 22:52:24,631 | DEBUG | Tracing control thread is shutting down
+2026-07-15 22:52:24,631 | DEBUG | Closing Client.session
+2026-07-15 22:52:24,633 | DEBUG | Closing Client.session
